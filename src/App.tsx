@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, RotateCcw } from 'lucide-react';
 import { CoalitionBuilder } from './components/CoalitionBuilder';
+import { DhondtCalculator } from './components/DhondtCalculator';
 import { HemicycleChart, HemicycleLayoutMode } from './components/HemicycleChart';
 import { MajorityExplorer } from './components/MajorityExplorer';
 import {
@@ -243,6 +244,12 @@ export function App() {
               className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Bygg samarbete
+            </a>
+            <a
+              href="#heltalsmetoden"
+              className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              Nämnder
             </a>
             <a
               href="#kombinationer"
@@ -538,6 +545,13 @@ export function App() {
           onRemoveCollaboration={handleRemoveCollaboration}
           onRenameCollaboration={handleRenameCollaboration}
           onClearCollaboration={handleClearCollaboration}
+        />
+
+        {/* Board & Committee Seat Allocation (Heltalsmetoden / d'Hondt) */}
+        <DhondtCalculator
+          term={term}
+          seats={seats}
+          collaborations={collaborations}
         />
 
         {/* Minimal Winning Coalitions Explorer & Reference Table */}
